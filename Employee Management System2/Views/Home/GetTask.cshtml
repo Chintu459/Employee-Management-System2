@@ -1,0 +1,19 @@
+﻿@model Employee_Management_System2.Models.UserLogin
+
+<h2>Task for @Model.Username</h2>
+
+@if (!string.IsNullOrEmpty(Model.Title))
+{
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">TaskTitle:@Model.Title</h5>
+            <p class="card-text">Task Description:@Model.Description</p>
+            <span class="badge bg-success">Task Status:@Model.TaskStatus</span>
+        </div>
+    </div>
+}
+else
+{
+    <p>No task assigned.</p>
+}
+

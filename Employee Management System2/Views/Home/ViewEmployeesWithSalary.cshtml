@@ -1,0 +1,33 @@
+﻿@model List<Employee_Management_System2.Models.UserLogin>
+
+<h2>Update Salaries (Admin View)</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Current Salary</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.Username</td>
+                <td>@emp.FirstName @emp.LastName</td>
+                <td>@emp.CurrentSalary?.ToString("C")</td>
+                <td>
+                    <a asp-action="UpdateSalary" asp-controller="Home" asp-route-username="@emp.Username" class="btn btn-warning btn-sm">Update Salary</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

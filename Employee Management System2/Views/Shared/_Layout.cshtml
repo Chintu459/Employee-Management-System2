@@ -1,0 +1,39 @@
+﻿    @using Microsoft.AspNetCore.Http
+    @inject IHttpContextAccessor HttpContextAccessor
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <h1>Employee Management System</h1>
+
+    <nav>
+        @{
+            var role = HttpContextAccessor.HttpContext.Session.GetString("Role");
+        }
+
+        @if(role=="Admin"){
+            <a asp-action="ViewProfile" asp-controller="Home" >ViewProfiles</a>
+            <a asp-action="AdminViewEmployees" asp-controller="Home">All Employees </a>
+            <a asp-action="AddAttendance" asp-controller="Home" >Add Emp Attendance</a>
+            <a asp-action="ViewEmployeesWithSalary" asp-controller="Home">Update Salaries</a>
+            <a asp-controller="Home" asp-action="LeaveRequest">LeaveRequests</a>
+        }
+        else if (role == "Employee")
+        {
+            <!-- Employee Menu Links -->
+            <a asp-controller="Home" asp-action="ViewEmployees">View All Employess</a>
+            <a asp-action="ViewProfile" asp-controller="Home">ViewProfiles</a>
+            <a asp-action="ViewAttendances" asp-controller="Home" >View Attendances</a>
+            <a asp-action="ViewPaySlip" asp-controller="Home">PaySlips</a>
+            <a asp-action="ViewSalary" asp-controller="Home" >ViewSalaries</a>
+            <a asp-controller="Home" asp-action="ApplyLeave">ApplyLeaves</a>
+            <a href="Home/Logout">Logout</a>
+        }
+    </nav>
+    <main>
+        @RenderBody()
+    </main>
+
+    @RenderSection("Scripts", required: false)

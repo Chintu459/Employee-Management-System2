@@ -1,0 +1,33 @@
+﻿@model List<Employee_Management_System2.Models.UserLogin>
+
+<h2>My Salary Information</h2>
+
+<table class="table table-bordered" border="1" cellpadding="7" cellspacing="0" style="border-collapse:collapse;">
+        <thead>
+          <tr>
+             <th>Username</th>
+             <th>FullName</th>
+             <th>Emial</th>
+            <th>Phone</th>
+            <th>Gender</th>
+            <th>Previous Salary</th>
+            <th>Current Salary</th>
+          </tr>
+        </thead>
+        <tbody>
+            @foreach(var emp in Model){
+                <tr>
+                    <td>@emp.Username</td>
+                    <td>@emp.FirstName @emp.LastName</td>
+                    <td>@emp.Email</td>
+                    <td>@emp.PhoneNumber</td>
+                    <td>@emp.Gender</td>
+                    <td>@emp.PreviousSalary?.ToString("C")</td>
+                    <td>@emp.CurrentSalary?.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    
+</table>
+
+

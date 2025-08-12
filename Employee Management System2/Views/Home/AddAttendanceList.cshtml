@@ -1,0 +1,26 @@
+﻿@model List<Employee_Management_System2.Models.UserLogin>
+
+<h3>Add Attendance for Employees</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.Username</td>
+                <td>@emp.FirstName @emp.LastName</td>
+                <td>
+                    <a href="@Url.Action("AddAttendance", "Home", new { username = emp.Username })" class="btn btn-sm btn-info">Add Attendance</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

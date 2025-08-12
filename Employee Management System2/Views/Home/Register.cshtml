@@ -1,0 +1,71 @@
+﻿@model  Employee_Management_System2.Models.UserLogin
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1>Register</h1>
+<form asp-action="Register" method="post" enctype="multipart/form-data">
+    <div>
+        <label>FirstName</label>
+        <input asp-for="FirstName" />
+    </div>
+    <div>
+        <label>LastName</label>
+        <input asp-for="LastName" />
+    </div>
+    <div>
+        <label>Gender</label>
+        <select asp-for="Gender">
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+    </div>
+
+    <div>
+        <label>EMAIL</label>
+        <input asp-for="Email" />
+    </div>
+
+    <div>
+        <label>Phone</label>
+        <input asp-for="PhoneNumber" />
+    </div>
+
+    <div>
+        <label>Role</label>
+        <select asp-for="Role">
+            <option value="">Select Role</option>
+            <option>Admin</option>
+            <option>Employee</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Username</label>
+        <input  asp-for="Username"/>
+    </div>
+
+    <div>
+        <label>PassWord</label>
+        <input asp-for="Password" />
+    </div>
+    <div>
+        <label>Photo</label>
+        <input asp-for="PhotoFile" type="file" />
+    </div>
+
+
+    <div>
+        <button type="submit">Register</button>
+    </div>
+</form>
+
+
+@if (TempData["Message"] != null)
+{
+    <p style="color:green">@TempData["Message"]</p>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

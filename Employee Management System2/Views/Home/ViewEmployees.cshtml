@@ -1,0 +1,179 @@
+﻿
+@model List<Employee_Management_System2.Models.UserLogin>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<style>
+    /* Modal base */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+        background-color: #fff;
+        margin: 10% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 400px;
+        border-radius: 8px;
+        position: relative;
+    }
+
+    .close {
+        color: #aaa;
+        float: right;
+        font-size: 24px;
+        font-weight: bold;
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        cursor: pointer;
+    }
+
+    .modal input, .modal button {
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 8px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+
+    .btn {
+        padding: 5px 10px;
+        margin: 2px;
+        cursor: pointer;
+    }
+
+    .btn-edit {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #f44336;
+        color: white;
+    }
+
+    .btn-task {
+        background: #2196F3;
+        color: white;
+    }
+
+    .btn-cancel {
+        background: #888;
+        color: white;
+    }
+</style>
+
+<script>
+    function openModel(id) {
+        document.getElementById(id).style.display = "block";
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).style.display = "none";
+    }
+
+
+    window.onclick = function(event) {
+        var modals = document.querySelectorAll('.modal');
+        modals.forEach(function(modal) {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        });
+    }
+</script>
+
+
+
+<h2>All Employees</h2>
+
+@if (Model.Count > 0)
+{
+    <table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;">
+        <tr style="background-color:#f2f2f2">
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Gender</th>
+            <th>GetTask</th>
+        </tr>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.Username</td>
+                <td>@emp.FirstName @emp.LastName</td>
+                <td>@emp.Email</td>
+                <td>@emp.PhoneNumber</td>
+                <td>@emp.Gender</td>
+                <td>
+                    <a href="@Url.Action("GetTask", "Home", new { username = emp.Username })" class="btn btn-info btn-sm">Get Task</a>
+                    <button class="btn btn-delete" onclick="openModel('edit-@emp.Username')">Edit</button>
+                    <button class="btn btn-delete" onclick="openModel('delete-@emp.Username')">Delete</button>
+                </td>
+            </tr>
+
+            <!--Edit Model-->
+             <div id="edit-@emp.Username" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('edit-@emp.Username')">&times;</span>
+                    <h3>Edit Employee - @emp.Username</h3>
+                    <form method="post" action="@Url.Action("EditEmployee", "Home")">
+                        <input type="hidden" name="Username" value="@emp.Username" />
+                        <input type="text" name="FirstName" value="@emp.FirstName" placeholder="First Name" required />
+                        <input type="text" name="LastName" value="@emp.LastName" placeholder="Last Name" required />
+                        <input type="email" name="Email" value="@emp.Email" placeholder="Email" required />
+                        <input type="text" name="PhoneNumber" value="@emp.PhoneNumber" placeholder="Phone" required />
+                        <input type="text" name="Gender" value="@emp.Gender" placeholder="Gender" required />
+                        <button type="submit" class="btn btn-edit">Update</button>
+                        <button type="button" class="btn btn-cancel" onclick="closeModal('edit-@emp.Username')">Cancel</button>
+                    </form>
+                </div>
+            </div>
+
+            <!--Delete Model-->
+            <div id="delete-@emp.Username" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('delete-@emp.Username')">&times;</span>
+                    <h3>Delete Confirmation</h3>
+                    <form method="post" action="@Url.Action("DeleteEmployee", "Home")">
+                        <input type="hidden" name="Username" value="@emp.Username" />
+                        <p>Are you sure you want to delete <strong>@emp.FirstName @emp.LastName</strong>?</p>
+                        <button type="submit" class="btn btn-delete">Delete</button>
+                        <button type="button" class="btn btn-cancel" onclick="closeModal('delete-@emp.Username')">Cancel</button>
+                    </form>
+                </div>
+            </div>
+          
+        }
+    </table>
+}
+else
+{
+    <p>No employees found.</p>
+}
+
+

@@ -1,0 +1,24 @@
+﻿@model List<Employee_Management_System2.Models.Attendance>
+
+<h3>Your Attendance</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var att in Model)
+        {
+            <tr>
+                <td>@att.FullName</td>
+                <td>@att.Date.ToString("dd-MMM-yyyy")</td>
+                <td>@att.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

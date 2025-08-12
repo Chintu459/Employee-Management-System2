@@ -1,0 +1,25 @@
+﻿@model List<Employee_Management_System2.Models.UserLogin>
+
+<h2>Pending Leave Requests</h2>
+<table border="1">
+    <tr>
+        <th>Username</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Reason</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Username</td>
+            <td>@item.FromDate?.ToShortDateString()</td>
+            <td>@item.ToDate?.ToShortDateString()</td>
+            <td>@item.Reason</td>
+            <td>
+                <a asp-action="UpdateLeaveStatus" asp-route-username="@item.Username" asp-route-status="Approved">Approve</a> |
+                <a asp-action="UpdateLeaveStatus" asp-route-username="@item.Username" asp-route-status="Rejected">Reject</a>
+            </td>
+        </tr>
+    }
+</table>

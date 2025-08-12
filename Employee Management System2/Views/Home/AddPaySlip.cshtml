@@ -1,0 +1,26 @@
+﻿@model Employee_Management_System2.Models.PaySlips
+
+<h2>Add PaySlip</h2>
+
+<form asp-action="AddPaySlip" method="post">
+
+    <label>Username</label>
+    <input asp-for="Username" class="form-control" />
+
+    <label>Month</label>
+    <input asp-for="Month" class="form-control" />
+
+    <label>Basic Salary</label>
+    <input asp-for="BasicSalary" class="form-control" />
+
+    <label>HRA</label>
+    <input asp-for="HRA" class="form-control" />
+
+    <label>Allowances</label>
+    <input asp-for="Allowances" class="form-control" />
+
+    <label>Deductions</label>
+    <input asp-for="Deductions"  class="form-control"/>
+
+    <button type="submit" class="btn btn-success mt-3">Submit</button>
+</form>

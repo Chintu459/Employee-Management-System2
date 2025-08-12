@@ -1,0 +1,74 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<body>
+
+    <div class="dashboard">
+        <h2>Welcome Employee @ViewBag.Username!</h2>
+        <p>You are Logged in as <strong>Employee</strong> </p>
+
+        
+
+        <br />
+        <a class="btn" asp-action="Logout">Logout</a>
+
+        @if (!string.IsNullOrEmpty(Model.LeaveStatus))
+        {
+            <div style="padding: 15px; background-color: #f9f9f9; border: 1px solid #ccc; width: 90%; border-radius: 8px;">
+                <strong>Leave Status Notification:</strong><br />
+                You applied leave from <strong>@Model.FromDate?.ToShortDateString()</strong> to <strong>@Model.ToDate?.ToShortDateString()</strong>.<br />
+                Current Status:
+                <span style="font-weight:bold; color:@(Model.LeaveStatus == "Approved" ? "green" : (Model.LeaveStatus == "Rejected" ? "red" : "orange"))">
+                    @Model.LeaveStatus
+                </span>
+            </div>
+        }
+
+    </div>
+
+</body>
+
+
+<style>
+    body {
+        font-family: Arial;
+        background-color: #f2f2f2;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .dashboard {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        width: 900px;
+        height:600px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+        .dashboard h2 {
+            color: #333;
+        }
+
+        .dashboard p {
+            font-size: 18px;
+        }
+
+    .btn {
+        padding: 10px 20px;
+        background-color: #28a745;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+        .btn:hover {
+            background-color: #218838;
+        }
+
+  
+</style>
+
